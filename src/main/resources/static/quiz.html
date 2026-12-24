@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>英语单词测验</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="center-page">
+<div class="card quiz-card">
+    <header class="top-bar">
+        <div class="brand">英语单词测验</div>
+        <div class="user-info">
+            <span>已登录：<b id="userName"></b></span>
+            <button id="logoutBtn" type="button" class="btn link">退出登录</button>
+        </div>
+    </header>
+
+    <!-- 开始页 -->
+    <section id="viewStart" class="view hidden">
+        <h2>准备开始答题</h2>
+        <ul class="rules">
+            <li>本次测验共 <b>50</b> 道英语单词含义选择题，每题 2 分，满分 100 分。</li>
+            <li>每题给出一句英文句子，请选择句中指定单词的中文含义。</li>
+            <li>每题限时 <b>1 分钟</b>，倒计时结束会自动进入下一题（最后一题自动提交）。</li>
+            <li>全部答完后将给出分数与错题解析。</li>
+            <li>题库共 6 套（每套 50 题），每次答题随机抽取一套，且最近三次抽题不会重复；一轮内 6 套全部抽完后才会开始新一轮。</li>
+            <li>分数低于 <b>96</b> 分必须再答一套题；达到 <b>96</b> 分及以上即可退出登录，也可以选择再答一套。</li>
+        </ul>
+        <button id="startBtn" type="button" class="btn primary block">开始答题</button>
+    </section>
+
+    <!-- 答题页 -->
+    <section id="viewQuiz" class="view hidden">
+        <div class="progress-wrap">
+            <div class="progress-head">
+                <div class="progress-text">第 <span id="qIndex">1</span> / <span id="qTotal">50</span> 题</div>
+                <div id="timer" class="timer" title="每题限时 1 分钟">01:00</div>
+            </div>
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill"></div>
+            </div>
+        </div>
+        <p id="sentence" class="sentence"></p>
+        <h3 id="questionTitle" class="question-title"></h3>
+        <div id="options" class="options"></div>
+        <p id="quizHint" class="error hidden"></p>
+        <div class="quiz-actions">
+            <button id="prevBtn" type="button" class="btn ghost">上一题</button>
+            <button id="nextBtn" type="button" class="btn primary">下一题</button>
+        </div>
+    </section>
+
+    <!-- 结果页 -->
+    <section id="viewResult" class="view hidden">
+        <div id="scoreBox" class="score-box">
+            <span id="scoreValue" class="score">0</span>
+            <span class="score-unit">分</span>
+        </div>
+        <p id="resultMessage" class="result-message"></p>
+
+        <div id="wrongSection" class="wrong-section hidden">
+            <h3 id="wrongTitle">错题解析</h3>
+            <div id="wrongList"></div>
+        </div>
+
+        <div class="result-actions">
+            <button id="retryBtn" type="button" class="btn primary hidden">再答一套</button>
+        </div>
+
+        <!-- 通过后的退出登录界面 -->
+        <div id="logoutPanel" class="logout-panel hidden">
+            <div class="logout-icon">✓</div>
+            <h3>恭喜通过测验！</h3>
+            <p>您的成绩已达到要求（≥96分），可以退出登录了，也可以选择再答一套。</p>
+            <button id="logoutPanelBtn" type="button" class="btn primary">退出登录</button>
+        </div>
+    </section>
+</div>
+<script src="/js/quiz.js"></script>
+</body>
+</html>
